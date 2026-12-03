@@ -49,7 +49,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** no hay chequeo de rol / se valida el body antes.
   - **Código:** exigir rol `agente` en las operaciones de tickets antes de validar o persistir.
 
-- [ ] **T6. Crear ticket válido** **[crítica]**
+- [x] **T6. Crear ticket válido** **[crítica]**
   - **R:** R8, R11, R21, R22
   - **Deps:** T4, T2
   - **Test:**

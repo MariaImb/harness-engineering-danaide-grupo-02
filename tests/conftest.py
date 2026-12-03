@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.db import get_db
 from app.main import app
 
 TEST_DATABASE_URL = os.getenv(
@@ -69,7 +70,18 @@ def db_session(engine) -> Generator[Session, None, None]:
 
 
 @pytest.fixture
-def client() -> Generator[TestClient, None, None]:
-    """HTTP client contra la app FastAPI."""
+def client(engine) -> Generator[TestClient, None, None]:
+    """HTTP client contra la app FastAPI usando la DB de prueba."""
+    SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
+
+    def override_get_db() -> Generator[Session, None, None]:
+        session = SessionLocal()
+        try:
+            yield session
+        finally:
+            session.close()
+
+    app.dependency_overrides[get_db] = override_get_db
     with TestClient(app) as test_client:
         yield test_client
+    app.dependency_overrides.clear()
