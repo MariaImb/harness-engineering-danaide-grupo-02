@@ -60,7 +60,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** no hay `POST /tickets` ni tabla `tickets`.
   - **Código:** tabla `tickets` (UUID + `created_at` interno, plan), migración, `POST /tickets` que persiste y devuelve el recurso.
 
-- [ ] **T7. Validación, trim y longitudes**
+- [x] **T7. Validación, trim y longitudes**
   - **R:** R8, R9, R10, R16, R18, R19, R20
   - **Deps:** T6
   - **Test:**

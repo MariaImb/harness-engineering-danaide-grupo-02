@@ -2,7 +2,6 @@
 
 from sqlalchemy import text
 
-
 VALID_PAYLOAD = {
     "client": "acme",
     "category": "acceso",
