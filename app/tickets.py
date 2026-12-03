@@ -4,12 +4,15 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth import require_agent
 from app.db import get_db
 from app.models import Ticket
 from app.schemas import TicketCreate, TicketRead
+
+TICKET_NOT_FOUND_MESSAGE = "No encontramos ese ticket."
 
 router = APIRouter(
     prefix="/tickets",
@@ -47,12 +50,38 @@ def create_ticket(
 
 
 @router.get("", response_model=list[TicketRead])
-def list_tickets() -> list[TicketRead]:
-    # Stub for T5 role gate; full ordering lands in T9.
-    return []
+def list_tickets(
+    db: Annotated[Session, Depends(get_db)],
+) -> list[TicketRead]:
+    tickets = db.scalars(
+        select(Ticket).order_by(Ticket.created_at.desc())
+    ).all()
+    return [_to_read(ticket) for ticket in tickets]
 
 
 @router.get("/{ticket_id}", response_model=TicketRead)
-def get_ticket(ticket_id: str) -> TicketRead:
-    # Stub for T5 role gate; full lookup lands in T8.
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="not found")
+def get_ticket(
+    ticket_id: str,
+    db: Annotated[Session, Depends(get_db)],
+) -> TicketRead:
+    try:
+        parsed_id = uuid.UUID(ticket_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={
+                "cause": "ticket_not_found",
+                "message": TICKET_NOT_FOUND_MESSAGE,
+            },
+        ) from None
+
+    ticket = db.scalar(select(Ticket).where(Ticket.id == parsed_id))
+    if ticket is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={
+                "cause": "ticket_not_found",
+                "message": TICKET_NOT_FOUND_MESSAGE,
+            },
+        )
+    return _to_read(ticket)

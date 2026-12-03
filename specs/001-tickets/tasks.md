@@ -74,7 +74,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** acepta inválidos, no trimea, o no distingue la causa.
   - **Código:** schema Pydantic v2 con `extra="forbid"` + validators de trim / vacío / longitud (plan).
 
-- [ ] **T8. Consultar ticket por id** **[crítica]**
+- [x] **T8. Consultar ticket por id** **[crítica]**
   - **R:** R12, R13, R19, R21, R22
   - **Deps:** T6
   - **Test:**
