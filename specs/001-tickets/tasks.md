@@ -83,7 +83,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** no hay `GET /tickets/{ticket_id}`.
   - **Código:** endpoint de lectura por UUID.
 
-- [ ] **T9. Listado de tickets** **[crítica]**
+- [x] **T9. Listado de tickets** **[crítica]**
   - **R:** R14, R15, R17, R21, R22
   - **Deps:** T6
   - **Test:**
