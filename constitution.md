@@ -42,5 +42,6 @@ Una fase se cierra cuando pytest pasa, Ruff pasa, y la API junto con PostgreSQL 
 - El orden de las fases está en `specs/backlog.md`. Se revisa entre fase y fase.
 - Antes de escribir el código de una fase, existe su `specs/NNN-<tema>/spec.md`.
 - Las tareas de cada fase viven en `specs/NNN-<tema>/tasks.md` y llevan checkbox (`- [ ]` / `- [x]`) para marcar si están listas o no.
+- Al completar todas las tareas de una spec, se marca el checkbox de la historia correspondiente en `specs/backlog.md`.
 - Una rama por fase, con la clave de la historia en el nombre (por ejemplo `MDA-1-tickets`).
 - El PR va al `main` del fork del grupo. Otro integrante lo revisa. El merge cierra la fase.
