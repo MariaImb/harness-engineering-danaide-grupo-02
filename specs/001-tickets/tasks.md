@@ -30,7 +30,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** hay router de usuarios, o el 404 trae cuerpo R19, o el seed muda.
   - **Código:** sin router de `/users`; FastAPI responde 404 de ruta inexistente (plan).
 
-- [ ] **T4. Identidad por `X-User-Id`** **[crítica]**
+- [x] **T4. Identidad por `X-User-Id`** **[crítica]**
   - **R:** R3, R4, R5, R19
   - **Deps:** T2
   - **Test:**
