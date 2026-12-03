@@ -92,7 +92,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** no hay `GET /tickets` u orden incorrecto.
   - **Código:** listado completo ordenado por `created_at DESC` (columna interna del plan; no se expone en JSON).
 
-- [ ] **T10. Cierre de fase (calidad)**
+- [x] **T10. Cierre de fase (calidad)**
   - **R:** — (constitución / plan: pytest + Ruff + Compose)
   - **Deps:** T3, T5, T7, T8, T9
   - **Test:** suite completa verde (R1–R22); humo contra Compose: crear + get + list con `agent-1`.
