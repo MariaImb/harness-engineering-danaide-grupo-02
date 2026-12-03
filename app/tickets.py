@@ -3,15 +3,19 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_user
+from app.auth import require_agent
 from app.db import get_db
-from app.models import Ticket, User
+from app.models import Ticket
 from app.schemas import TicketCreate, TicketRead
 
-router = APIRouter(prefix="/tickets", tags=["tickets"])
+router = APIRouter(
+    prefix="/tickets",
+    tags=["tickets"],
+    dependencies=[Depends(require_agent)],
+)
 
 
 def _to_read(ticket: Ticket) -> TicketRead:
@@ -28,7 +32,6 @@ def _to_read(ticket: Ticket) -> TicketRead:
 def create_ticket(
     payload: TicketCreate,
     db: Annotated[Session, Depends(get_db)],
-    _user: Annotated[User, Depends(get_current_user)],
 ) -> TicketRead:
     ticket = Ticket(
         id=uuid.uuid4(),
@@ -41,3 +44,15 @@ def create_ticket(
     db.commit()
     db.refresh(ticket)
     return _to_read(ticket)
+
+
+@router.get("", response_model=list[TicketRead])
+def list_tickets() -> list[TicketRead]:
+    # Stub for T5 role gate; full ordering lands in T9.
+    return []
+
+
+@router.get("/{ticket_id}", response_model=TicketRead)
+def get_ticket(ticket_id: str) -> TicketRead:
+    # Stub for T5 role gate; full lookup lands in T8.
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="not found")

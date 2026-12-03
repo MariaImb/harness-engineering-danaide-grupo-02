@@ -15,6 +15,7 @@ MISSING_CREDENTIALS_MESSAGE = (
 UNKNOWN_USER_MESSAGE = (
     "No reconocemos tu usuario. Pedile acceso a quien administra el sistema."
 )
+FORBIDDEN_ROLE_MESSAGE = "Tu usuario no puede crear ni consultar tickets."
 
 
 def get_current_user(
@@ -41,4 +42,19 @@ def get_current_user(
             },
         )
 
+    return user
+
+
+def require_agent(
+    user: Annotated[User, Depends(get_current_user)],
+) -> User:
+    """Allow only role agente on ticket operations (R6, R7)."""
+    if user.role != "agente":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail={
+                "cause": "forbidden_role",
+                "message": FORBIDDEN_ROLE_MESSAGE,
+            },
+        )
     return user

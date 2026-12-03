@@ -40,7 +40,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** no hay dependencia de auth.
   - **Código:** dependencia FastAPI que lee `X-User-Id` y resuelve el usuario en DB (plan).
 
-- [ ] **T5. Rol sin permiso (antes que el body)** **[crítica]**
+- [x] **T5. Rol sin permiso (antes que el body)** **[crítica]**
   - **R:** R6, R7, R19, R22
   - **Deps:** T4, T6
   - **Test:**
