@@ -20,7 +20,7 @@ Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message":
   - **Ver fallar:** sin tablas ni seed.
   - **Código:** tabla `users`, migración Alembic + seed de los dos usuarios sintéticos (plan).
 
-- [ ] **T3. Sin alta/cambio de usuarios**
+- [x] **T3. Sin alta/cambio de usuarios**
   - **R:** R2
   - **Deps:** T2
   - **Test:**
