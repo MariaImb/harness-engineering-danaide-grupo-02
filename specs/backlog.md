@@ -2,7 +2,7 @@
 
 Fases en orden de implementación. Una por historia. El detalle va después en `specs/NNN-<tema>/spec.md`.
 
-- [ ] **MDA-1.** Crear y consultar tickets.
+- [x] **MDA-1.** Crear y consultar tickets.
   Listo cuando un agente puede crear un ticket (cliente, categoría, prioridad y descripción) y consultarlo.
 
 - [ ] **MDA-2.** Asignar y responder tickets.
