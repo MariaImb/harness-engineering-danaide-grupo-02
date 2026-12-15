@@ -14,7 +14,7 @@ Lo que ejercita criterio no viene hecho: el hook propio del grupo y el checklist
 | Hook `rama_fase` | `.cursor/hooks/rama_fase.py` | El propio del grupo: frena un commit del agente fuera de una rama `MDA-n-...` (excepción: `gates`). Falla abierto |
 | Ignore de Grok Build | `.cursorignore` | Excluye archivos según patrones configurados |
 | GitLab | `docs/gitlab-ci.md` | Los mismos gates en `.gitlab-ci.yml` y dónde corre cada uno en Gitflow |
-| Checklist | `docs/checklist-harness-seguro.md` | La plantilla del TFI, vacía |
+| Checklist | `docs/checklist-harness-seguro.md` | La plantilla del TFI, completada por el grupo |
 
 `.cursor/hooks.json` trae los tres hooks del kit y el propio del grupo. La copia del kit reemplaza las rutas coincidentes: revisen
 el diff completo y recombinen los archivos y hooks propios, verificando que existan sus scripts.
