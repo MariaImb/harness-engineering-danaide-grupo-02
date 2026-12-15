@@ -13,6 +13,11 @@
         "command": "python .cursor/hooks/comandos.py",
         "timeout": 10,
         "failClosed": true
+      },
+      {
+        "command": "python .cursor/hooks/rama_fase.py",
+        "timeout": 10,
+        "failClosed": false
       }
     ],
     "beforeReadFile": [

@@ -9,6 +9,7 @@ HOOKS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOOKS))
 import comandos  # noqa: E402
 import contexto  # noqa: E402
+import rama_fase  # noqa: E402
 
 
 @pytest.mark.parametrize("comando", [
@@ -75,3 +76,42 @@ def test_comandos_por_stdin_falla_cerrado_con_json_roto():
     resultado = subprocess.run([sys.executable, str(HOOKS / "comandos.py")], input="{roto",
                                capture_output=True, text=True)
     assert json.loads(resultado.stdout)["permission"] == "deny"
+
+
+@pytest.mark.parametrize("comando, rama", [
+    ("git commit -m x", "main"),
+    ("git add . && git commit -m x", "arreglos"),
+    ("git -C . commit -m x", "main"),
+    ("git commit -m x", "MDA-2"),
+    ("git commit -m x", "HEAD"),
+    ("git switch main && git commit -m x", "MDA-2-asignar"),
+    ("git switch -c arreglos && git commit -m x", "MDA-2-asignar"),
+])
+def test_rama_fase_frena(comando, rama):
+    assert rama_fase.decidir(comando, rama)[0] == "deny"
+
+
+@pytest.mark.parametrize("comando, rama", [
+    ("git commit -m x", "MDA-2-asignar"),
+    ("git commit -m x", "gates"),
+    ("git switch -c MDA-2-asignar && git commit -m x", "main"),
+    ("git checkout -b MDA-2-asignar; git commit -m x", "main"),
+    ("git status", "main"),
+    ("git log --grep commit", "main"),
+    ("git commit -m x", ""),
+])
+def test_rama_fase_deja_pasar(comando, rama):
+    assert rama_fase.decidir(comando, rama)[0] == "allow"
+
+
+@pytest.mark.parametrize("rama, permiso", [("main", "deny"), ("MDA-2-asignar", "allow")])
+def test_rama_fase_por_stdin_en_un_repo(tmp_path, rama, permiso):
+    subprocess.run(["git", "init", "-q", "-b", rama, str(tmp_path)], check=True)
+    salida = correr("rama_fase.py", {"command": "git commit -m x", "cwd": str(tmp_path)})
+    assert salida["permission"] == permiso
+
+
+def test_rama_fase_por_stdin_falla_abierto_con_json_roto():
+    resultado = subprocess.run([sys.executable, str(HOOKS / "rama_fase.py")], input="{roto",
+                               capture_output=True, text=True)
+    assert json.loads(resultado.stdout)["permission"] == "allow"

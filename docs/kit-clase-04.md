@@ -11,11 +11,12 @@ Lo que ejercita criterio no viene hecho: el hook propio del grupo y el checklist
 | Hook `comandos` | `.cursor/hooks/comandos.py` | Terminal: nunca push a main, forzado, `--no-verify`, `rm -rf`, `curl \| sh` ni `.env`; con OK, cualquier push |
 | Hook `contexto` | `.cursor/hooks/contexto.py` | Intenta bloquear lecturas sensibles que pasan por el evento de Grok Build |
 | Hook `spec_primero` | `.cursor/hooks/spec_primero.py` | El de la clase 3, sin cambios |
+| Hook `rama_fase` | `.cursor/hooks/rama_fase.py` | El propio del grupo: frena un commit del agente fuera de una rama `MDA-n-...` (excepción: `gates`). Falla abierto |
 | Ignore de Grok Build | `.cursorignore` | Excluye archivos según patrones configurados |
 | GitLab | `docs/gitlab-ci.md` | Los mismos gates en `.gitlab-ci.yml` y dónde corre cada uno en Gitflow |
 | Checklist | `docs/checklist-harness-seguro.md` | La plantilla del TFI, vacía |
 
-`.cursor/hooks.json` trae los tres hooks. La copia del kit reemplaza las rutas coincidentes: revisen
+`.cursor/hooks.json` trae los tres hooks del kit y el propio del grupo. La copia del kit reemplaza las rutas coincidentes: revisen
 el diff completo y recombinen los archivos y hooks propios, verificando que existan sus scripts.
 Los hooks nuevos van con `failClosed: true`: si el script se rompe, Grok Build frena la acción.
 `spec_primero` sigue fallando abierto: es un freno de equipo, no un control de seguridad. Los hooks
