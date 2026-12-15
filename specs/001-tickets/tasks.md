@@ -4,7 +4,9 @@ Cada tarea: escribir el test → verlo fallar → escribir el código mínimo. L
 
 El qué está en [spec.md](./spec.md) (R1–R22). El cómo, en [plan.md](./plan.md).
 
-Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message": "<mensaje>"}}` con el mensaje exacto del spec.
+Cuerpo de error R19 (cuando aplica): `{"detail": {"cause": "<causa>", "message": "<mensaje>"}}` con el mensaje exacto del spec. Las rutas, los códigos y este formato están en el [contrato HTTP del plan](./plan.md#contrato-http).
+
+El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cubre: lo exige `gates/trazabilidad.py`.
 
 - [x] **T1. Esqueleto del proyecto** **[crítica]**
   - **R:** — (habilita el resto; stack de la constitución / plan)

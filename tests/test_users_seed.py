@@ -5,7 +5,7 @@ from sqlalchemy import select
 from app.models import User
 
 
-def test_exactly_two_seeded_users(db_session) -> None:
+def test_r1_exactly_two_seeded_users(db_session) -> None:
     users = db_session.scalars(select(User).order_by(User.id)).all()
 
     assert len(users) == 2

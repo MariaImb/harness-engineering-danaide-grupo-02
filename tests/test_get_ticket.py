@@ -10,7 +10,7 @@ VALID_PAYLOAD = {
 }
 
 
-def test_get_existing_ticket_returns_200_with_only_r21_fields(client) -> None:
+def test_r12_get_existing_ticket_returns_200_with_only_r21_fields(client) -> None:
     created = client.post(
         "/tickets",
         headers={"X-User-Id": "agent-1"},
@@ -36,7 +36,7 @@ def test_get_existing_ticket_returns_200_with_only_r21_fields(client) -> None:
     }
 
 
-def test_get_missing_ticket_returns_404_ticket_not_found(client) -> None:
+def test_r13_get_missing_ticket_returns_404_ticket_not_found(client) -> None:
     missing_id = "00000000-0000-4000-8000-000000000099"
     response = client.get(
         f"/tickets/{missing_id}",
