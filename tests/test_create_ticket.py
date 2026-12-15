@@ -20,7 +20,7 @@ def _count_tickets(db_session) -> int:
     return db_session.scalar(select(func.count()).select_from(Ticket)) or 0
 
 
-def test_create_ticket_returns_201_with_only_r21_fields(client, db_session) -> None:
+def test_r8_create_ticket_returns_201_with_only_r21_fields(client, db_session) -> None:
     before = _count_tickets(db_session)
 
     response = client.post(
@@ -39,7 +39,7 @@ def test_create_ticket_returns_201_with_only_r21_fields(client, db_session) -> N
     assert _count_tickets(db_session) == before + 1
 
 
-def test_create_ticket_id_is_uuid_v4_string(client) -> None:
+def test_r21_ticket_id_is_uuid_v4_string(client) -> None:
     response = client.post(
         "/tickets",
         headers={"X-User-Id": "agent-1"},
@@ -53,7 +53,7 @@ def test_create_ticket_id_is_uuid_v4_string(client) -> None:
     assert parsed.version == 4
 
 
-def test_two_creates_with_same_data_get_distinct_ids(client) -> None:
+def test_r11_two_creates_with_same_data_get_distinct_ids(client) -> None:
     first = client.post(
         "/tickets",
         headers={"X-User-Id": "agent-1"},
@@ -70,7 +70,7 @@ def test_two_creates_with_same_data_get_distinct_ids(client) -> None:
     assert first.json()["id"] != second.json()["id"]
 
 
-def test_all_exact_priorities_accepted(client, db_session) -> None:
+def test_r8_all_exact_priorities_accepted(client, db_session) -> None:
     for priority in VALID_PRIORITIES:
         payload = {**VALID_PAYLOAD, "priority": priority}
         response = client.post(

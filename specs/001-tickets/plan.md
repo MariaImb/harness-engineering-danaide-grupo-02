@@ -18,6 +18,28 @@ Implementar MDA-1 sobre el stack de la constitución: un servicio FastAPI + Post
 | Tests con `TestClient` + Postgres de prueba (Compose o contenedor de test) | Misma base que producción | SQLite en memoria como “prod” | — |
 | Un `docker-compose.yml` con servicios `api` y `db` | Gate de calidad de la constitución | Solo documentación de arranque local | — |
 
+## Contrato HTTP
+
+El spec dice qué hace cada operación; acá está cómo se expone. Los cuerpos van en JSON, con los nombres de campo de R21.
+
+| Operación | Ruta | Éxito | R |
+| --- | --- | --- | --- |
+| Crear un ticket | `POST /tickets` | `201` con el ticket | R8, R22 |
+| Consultar un ticket | `GET /tickets/{ticket_id}` | `200` con el ticket | R12, R22 |
+| Listar los tickets | `GET /tickets` | `200` con un array (`[]` si no hay) | R14, R15, R22 |
+
+Los rechazos de R19 devuelven `{"detail": {"cause": "<causa>", "message": "<mensaje>"}}`, con las causas y los mensajes exactos del spec:
+
+| `cause` | Código | R |
+| --- | --- | --- |
+| `missing_credentials` | `401` | R4 |
+| `unknown_user` | `401` | R5 |
+| `forbidden_role` | `403` | R6, R7 |
+| `invalid_data` | `422` | R9, R10, R16, R18 |
+| `ticket_not_found` | `404` | R13 |
+
+`POST /users` y `PATCH /users/{id}` no existen: responden `404` sin el cuerpo de R19 (R2).
+
 ## Validación
 
 La fase cierra cuando:

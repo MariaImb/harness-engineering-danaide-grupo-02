@@ -32,7 +32,7 @@ def _assert_invalid_data(response) -> None:
 
 
 @pytest.mark.parametrize("missing_field", ["client", "category", "priority", "description"])
-def test_missing_field_rejected(client, db_session, missing_field: str) -> None:
+def test_r9_missing_field_rejected(client, db_session, missing_field: str) -> None:
     payload = {k: v for k, v in BASE_PAYLOAD.items() if k != missing_field}
     before = _count_tickets(db_session)
     response = client.post(
@@ -46,7 +46,7 @@ def test_missing_field_rejected(client, db_session, missing_field: str) -> None:
 
 @pytest.mark.parametrize("field", ["client", "category", "priority", "description"])
 @pytest.mark.parametrize("value", ["", "   "])
-def test_empty_or_whitespace_field_rejected(
+def test_r9_empty_or_whitespace_field_rejected(
     client, db_session, field: str, value: str
 ) -> None:
     payload = {**BASE_PAYLOAD, field: value}
@@ -64,7 +64,7 @@ def test_empty_or_whitespace_field_rejected(
     "priority",
     ["Media", "MEDIA", "critical", "low", "Baja", "URGENTE", "alta!"],
 )
-def test_invalid_priority_variants_rejected(client, db_session, priority: str) -> None:
+def test_r10_invalid_priority_variants_rejected(client, db_session, priority: str) -> None:
     payload = {**BASE_PAYLOAD, "priority": priority}
     before = _count_tickets(db_session)
     response = client.post(
@@ -80,7 +80,7 @@ def test_invalid_priority_variants_rejected(client, db_session, priority: str) -
     ("field", "limit"),
     [("client", 120), ("category", 80), ("description", 2000)],
 )
-def test_field_over_max_length_rejected(
+def test_r16_field_over_max_length_rejected(
     client, db_session, field: str, limit: int
 ) -> None:
     payload = {**BASE_PAYLOAD, field: "x" * (limit + 1)}
@@ -94,7 +94,7 @@ def test_field_over_max_length_rejected(
     assert _count_tickets(db_session) == before
 
 
-def test_length_counted_after_trim(client, db_session) -> None:
+def test_r16_length_counted_after_trim(client, db_session) -> None:
     """R16: límites sobre el texto ya recortado (Unicode)."""
     # 120 chars + spaces laterales → tras trim queda en el límite → OK
     ok = client.post(
@@ -116,7 +116,7 @@ def test_length_counted_after_trim(client, db_session) -> None:
     assert _count_tickets(db_session) == before
 
 
-def test_extra_field_rejected(client, db_session) -> None:
+def test_r18_extra_field_rejected(client, db_session) -> None:
     payload = {**BASE_PAYLOAD, "extra": "nope"}
     before = _count_tickets(db_session)
     response = client.post(
@@ -128,7 +128,7 @@ def test_extra_field_rejected(client, db_session) -> None:
     assert _count_tickets(db_session) == before
 
 
-def test_trim_persisted_and_returned(client) -> None:
+def test_r20_trim_persisted_and_returned(client) -> None:
     payload = {
         "client": "  acme  ",
         "category": "  acceso  ",

@@ -22,7 +22,7 @@ def _seeded_users(db_session) -> dict[str, str]:
     return {user.id: user.role for user in users}
 
 
-def test_post_users_returns_404_without_r19_and_seed_unchanged(
+def test_r2_post_users_returns_404_without_r19_and_seed_unchanged(
     client, db_session
 ) -> None:
     before = _seeded_users(db_session)
@@ -40,7 +40,7 @@ def test_post_users_returns_404_without_r19_and_seed_unchanged(
     }
 
 
-def test_patch_users_returns_404_without_r19_and_seed_unchanged(
+def test_r2_patch_users_returns_404_without_r19_and_seed_unchanged(
     client, db_session
 ) -> None:
     before = _seeded_users(db_session)
