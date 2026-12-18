@@ -27,7 +27,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** no existe `app/clock.py`.
   - **Código:** `app/clock.py` con `get_now()`; `create_ticket` lo recibe por `Depends`.
 
-- [ ] **T3. Columnas y migración con relleno** **[crítica]**
+- [x] **T3. Columnas y migración con relleno** **[crítica]**
   - **R:** R11
   - **Deps:** T1
   - **Test:** `tests/test_sla_migration.py`: con la base en la revisión `002`, insertar tickets con `created_at` conocidos; subir a `003`; cada ticket tiene los vencimientos que da `add_business_hours` y las columnas son `NOT NULL`.

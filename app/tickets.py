@@ -13,6 +13,7 @@ from app.clock import get_now
 from app.db import get_db
 from app.models import Ticket
 from app.schemas import TicketCreate, TicketRead
+from app.sla import due_dates
 
 TICKET_NOT_FOUND_MESSAGE = "No encontramos ese ticket."
 
@@ -39,9 +40,12 @@ def create_ticket(
     db: Annotated[Session, Depends(get_db)],
     now: Annotated[datetime, Depends(get_now)],
 ) -> TicketRead:
+    first_response_due_at, resolution_due_at = due_dates(now, payload.priority)
     ticket = Ticket(
         id=uuid.uuid4(),
         created_at=now,
+        first_response_due_at=first_response_due_at,
+        resolution_due_at=resolution_due_at,
         client=payload.client,
         category=payload.category,
         priority=payload.priority,
