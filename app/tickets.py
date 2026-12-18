@@ -1,6 +1,7 @@
 """Ticket routes: create, get by id, list."""
 
 import uuid
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -8,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth import require_agent
+from app.clock import get_now
 from app.db import get_db
 from app.models import Ticket
 from app.schemas import TicketCreate, TicketRead
@@ -35,9 +37,11 @@ def _to_read(ticket: Ticket) -> TicketRead:
 def create_ticket(
     payload: TicketCreate,
     db: Annotated[Session, Depends(get_db)],
+    now: Annotated[datetime, Depends(get_now)],
 ) -> TicketRead:
     ticket = Ticket(
         id=uuid.uuid4(),
+        created_at=now,
         client=payload.client,
         category=payload.category,
         priority=payload.priority,

@@ -20,7 +20,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** no existe `app/sla.py`.
   - **Código:** `app/sla.py` con `SLA_HOURS` y `add_business_hours(start, hours)`; `tzdata` en `pyproject.toml`.
 
-- [ ] **T2. Reloj inyectable**
+- [x] **T2. Reloj inyectable**
   - **R:** — (habilita T4–T6)
   - **Deps:** ninguna
   - **Test:** con `app.dependency_overrides[get_now]` fijo, la creación usa ese instante.
