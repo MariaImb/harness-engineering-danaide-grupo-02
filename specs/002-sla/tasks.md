@@ -8,7 +8,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
 
 > **Ojo con el gate.** `gates/trazabilidad.py` vincula por número, no por fase: los `test_r1_` … `test_r11_` del spec 001 ya "cubren" R1–R11 de este spec. El gate va a pasar aunque falte un test de MDA-4. La tabla de trazabilidad del PR tiene que nombrar el archivo `test_sla_*.py` de cada criterio, y quien revisa lo comprueba.
 
-- [ ] **T1. Horas hábiles (función pura)** **[crítica]**
+- [x] **T1. Horas hábiles (función pura)** **[crítica]**
   - **R:** R1, R2, R5, R6
   - **Deps:** ninguna
   - **Test:** `tests/test_sla_business_hours.py`, sin base:
