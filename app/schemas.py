@@ -1,5 +1,6 @@
 """Pydantic schemas for ticket HTTP payloads."""
 
+from datetime import datetime
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
@@ -46,3 +47,5 @@ class TicketRead(BaseModel):
     category: str
     priority: str
     description: str
+    first_response_due_at: datetime
+    resolution_due_at: datetime

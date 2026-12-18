@@ -34,7 +34,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** no existe la migración `003`.
   - **Código:** `alembic/versions/003_add_sla_due_dates.py` (agregar nulas → completar → `NOT NULL`); columnas en `app/models.py`.
 
-- [ ] **T4. Crear calcula y devuelve los vencimientos** **[crítica]**
+- [x] **T4. Crear calcula y devuelve los vencimientos** **[crítica]**
   - **R:** R3, R4, R7, R8
   - **Deps:** T1, T2, T3
   - **Test:** `tests/test_sla_create.py`, con reloj fijo:
@@ -43,7 +43,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** el ticket no trae los campos.
   - **Código:** `create_ticket` asigna `created_at` y calcula los dos vencimientos; `TicketRead` y `_to_read` los suman en hora de Buenos Aires.
 
-- [ ] **T5. Consultar y listar devuelven lo guardado**
+- [x] **T5. Consultar y listar devuelven lo guardado**
   - **R:** R7, R10
   - **Deps:** T4
   - **Test:** `tests/test_sla_read.py`:
@@ -52,7 +52,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** el listado o la consulta no los traen, o se recalculan.
   - **Código:** solo lectura de columnas en `_to_read`.
 
-- [ ] **T6. No se aceptan vencimientos al crear**
+- [x] **T6. No se aceptan vencimientos al crear**
   - **R:** R9
   - **Deps:** T4
   - **Test:** `tests/test_sla_create.py`: crear con `first_response_due_at` o con `resolution_due_at` → `422`, `cause=invalid_data`, mensaje exacto del spec 001, y el conteo de tickets no crece.

@@ -10,7 +10,7 @@ Los plazos se cuentan en horas hábiles: de lunes a viernes, de 9:00 a 18:00, ho
 
 Esta fase solo calcula y muestra los vencimientos. Decidir si un SLA está vencido, marcar el ticket y escalarlo es [MDA-6](../backlog.md). Que una respuesta o un cierre detengan el SLA lo definen [MDA-2](../backlog.md) y [MDA-3](../backlog.md).
 
-Identidad, roles, causas de rechazo y el resto del ticket siguen como en el [spec 001](../001-tickets/spec.md). Las rutas y el formato están en [plan.md](./plan.md#contrato-http).
+Identidad, roles, causas de rechazo y el resto del ticket siguen como en el [spec 001](../001-tickets/spec.md). R7 amplía los campos que fijan R8, R12, R14 y R21 del spec 001: el ticket suma sus dos vencimientos. Las rutas y el formato están en [plan.md](./plan.md#contrato-http).
 
 ## Historias
 

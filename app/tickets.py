@@ -13,7 +13,7 @@ from app.clock import get_now
 from app.db import get_db
 from app.models import Ticket
 from app.schemas import TicketCreate, TicketRead
-from app.sla import due_dates
+from app.sla import BUSINESS_TZ, due_dates
 
 TICKET_NOT_FOUND_MESSAGE = "No encontramos ese ticket."
 
@@ -31,6 +31,8 @@ def _to_read(ticket: Ticket) -> TicketRead:
         category=ticket.category,
         priority=ticket.priority,
         description=ticket.description,
+        first_response_due_at=ticket.first_response_due_at.astimezone(BUSINESS_TZ),
+        resolution_due_at=ticket.resolution_due_at.astimezone(BUSINESS_TZ),
     )
 
 

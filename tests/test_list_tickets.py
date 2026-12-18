@@ -54,6 +54,9 @@ def test_r14_list_returns_all_tickets_with_only_r21_fields(
             "category",
             "priority",
             "description",
+            # Spec 002 R7 (MDA-4) amplía R21 con los dos vencimientos.
+            "first_response_due_at",
+            "resolution_due_at",
         }
     assert {item["id"] for item in body} == set(ids)
 
