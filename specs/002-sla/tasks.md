@@ -59,7 +59,7 @@ El nombre de cada test empieza con `test_r<n>_`, el número del criterio que cub
   - **Ver fallar:** si `TicketCreate` dejara de prohibir campos extra.
   - **Código:** ninguno esperado (`extra="forbid"` ya existe); el test lo deja fijado.
 
-- [ ] **T7. Cierre de fase (calidad)**
+- [x] **T7. Cierre de fase (calidad)**
   - **R:** — (constitución / plan: pytest + Ruff + Compose)
   - **Deps:** T3, T4, T5, T6
   - **Test:** suite completa verde (spec 001 y spec 002); humo contra Compose: crear + consultar un ticket con vencimientos.
