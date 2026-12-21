@@ -34,3 +34,7 @@ class Ticket(Base):
         server_default=func.now(),
         nullable=False,
     )
+    first_response_due_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    resolution_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

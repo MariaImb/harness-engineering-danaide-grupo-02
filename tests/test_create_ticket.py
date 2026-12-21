@@ -31,7 +31,16 @@ def test_r8_create_ticket_returns_201_with_only_r21_fields(client, db_session) -
 
     assert response.status_code == 201
     body = response.json()
-    assert set(body.keys()) == {"id", "client", "category", "priority", "description"}
+    assert set(body.keys()) == {
+        "id",
+        "client",
+        "category",
+        "priority",
+        "description",
+        # Spec 002 R7 (MDA-4) amplía R21 con los dos vencimientos.
+        "first_response_due_at",
+        "resolution_due_at",
+    }
     assert body["client"] == "acme"
     assert body["category"] == "acceso"
     assert body["priority"] == "media"

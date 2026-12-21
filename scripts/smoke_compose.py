@@ -51,9 +51,18 @@ def main() -> int:
         return 1
     print(f"CREATE ok id={ticket_id}")
 
+    due_fields = ("first_response_due_at", "resolution_due_at")
+    if not all(str(created.get(field, "")).endswith("-03:00") for field in due_fields):
+        print(f"CREATE missing SLA due dates (MDA-4): {created}", file=sys.stderr)
+        return 1
+    print(f"SLA ok {created['first_response_due_at']} / {created['resolution_due_at']}")
+
     status, fetched = _request("GET", f"/tickets/{ticket_id}")
     if status != 200 or not isinstance(fetched, dict) or fetched.get("id") != ticket_id:
         print(f"GET failed: {status} {fetched}", file=sys.stderr)
+        return 1
+    if any(fetched.get(field) != created[field] for field in due_fields):
+        print(f"GET SLA due dates differ from CREATE: {fetched}", file=sys.stderr)
         return 1
     print("GET ok")
 

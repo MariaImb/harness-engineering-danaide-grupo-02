@@ -11,7 +11,7 @@ Fases en orden de implementación. Una por historia. El detalle va después en `
 - [ ] **MDA-3.** Cerrar tickets.
   Listo cuando un agente puede cerrar un ticket.
 
-- [ ] **MDA-4.** SLA por prioridad: vencimientos de primera respuesta y de resolución.
+- [x] **MDA-4.** SLA por prioridad: vencimientos de primera respuesta y de resolución.
   Listo cuando cada prioridad tiene un vencimiento de primera respuesta y otro de resolución, calculados sobre el ticket.
 
 - [ ] **MDA-5.** Escalar de nivel (1, 2 y 3).
